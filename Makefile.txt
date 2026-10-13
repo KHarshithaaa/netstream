@@ -1,0 +1,13 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -pthread -std=c17
+
+all: server client
+
+server: net_server.c buffer_pool.c
+	$(CC) $(CFLAGS) net_server.c buffer_pool.c -o server
+
+client: net_client.c
+	$(CC) $(CFLAGS) net_client.c -o client
+
+clean:
+	rm -f server client
